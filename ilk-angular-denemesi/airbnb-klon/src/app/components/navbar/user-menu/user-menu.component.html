@@ -1,0 +1,52 @@
+<div class="relative">
+    <div class="flex items-center gap-3">
+        <div (click)="onRent()" class="hidden md:block text-sm font-semibold py-3 px-4 rounded-full hover:bg-neutral-100 cursor-pointer">
+            Evini Kirala <!-- Start Hosting -->
+        </div>
+        <div 
+        (click)="toggleOpen()"
+            class="p-4 md:py-2 border border-neutral-100 flex items-center gap-3 rounded-full cursor-pointer hover:shadow-md">
+            <ng-icon name="heroBars3Mini" size="20" />
+            <img src="assets/images/placeholder.jpg" alt="resim" class="object-cover h-10 w-10 rounded-full">
+        </div>
+    </div>
+    @if (isOpen()) {
+          <div class="absolute rounded-xl shadow-md w-[40vh] md:w-full bg-white overflow-hidden right-0 top-14 text-sm">
+        <div class="flex flex-col cursor-pointer">
+            @if(authService.loadSession()) {
+            <div (click)="navigate('/trips')" class="px-4 py-3 hover:bg-neutral-100 font-semibold cursor-pointer">
+                Yolculuklarım    <!-- My Trips -->
+            </div>
+            <div (click)="navigate('/reservations')" class="px-4 py-3 hover:bg-neutral-100 font-semibold cursor-pointer">
+                Rezervasyonlarım     <!-- My Reservations -->
+            </div>
+            <div (click)="navigate('/properties')" class="px-4 py-3 hover:bg-neutral-100 font-semibold cursor-pointer">
+                Mülklerim       <!-- My Properties -->
+            </div>
+            <div (click)="handleOpenRentModal()" class="px-4 py-3 hover:bg-neutral-100 font-semibold cursor-pointer">
+                Evimi Kirala     <!-- Host My Home -->
+            </div>
+            <hr class="border-gray-200" />
+            <div (click)="logout()" class="px-4 py-3 hover:bg-neutral-100 font-semibold cursor-pointer">
+                Çıkış Yap        <!-- LogOut -->
+            </div>
+
+            } @else {
+
+            <div (click)="handleAuthClick('login')" class="px-4 py-3 hover:bg-neutral-100 font-semibold cursor-pointer">
+                Giriş Yap    <!-- Login -->
+            </div>
+            <div (click)="handleAuthClick('register')" class="px-4 py-3 hover:bg-neutral-100 font-semibold cursor-pointer">
+                Kayıt Ol     <!-- Sign-Up -->
+            </div>
+
+            }
+            
+       
+        </div>
+    </div>
+
+    }
+  
+
+</div>

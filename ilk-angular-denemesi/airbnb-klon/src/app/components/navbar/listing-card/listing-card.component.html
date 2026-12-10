@@ -1,0 +1,35 @@
+<div class="sol-span-1 cursor-pointer group" (click)="navigateToListing()">
+    <div class="flex flex-col gap-2 w-full">
+
+
+        <div class=" aspect-square w-full overflow-hidden rounded-xl">
+            <img [src]="data().imageSrc" [alt]="data().title"
+                class="object-cover h-full w-full group-cover:scale-110 transition duratiom-300" />
+
+        </div>
+
+        <div class="font-semibold text-lg">
+            {{location()?.region }}, {{location()?.label}}
+
+        </div>
+        <div class="font-light text-neutral-500">
+            {{data().category}}
+
+        </div>
+        <div class="flex items-center gap-1">
+            <div class="font-semibold "> $ {{data().price}} </div>
+            <div class="font-light "> Günlük </div> <!-- Night Kısmı -->
+
+        </div>
+
+    @if (actionLabel()) {
+        <button 
+            type="button" 
+            class="mt-2 px-6 py-2 bg-red-600 text-white rounded-lg"
+            (click)="handleClick(); $event.stopPropagation()">
+            {{actionLabel()}}
+        </button>
+        }
+    </div>
+</div>
+

@@ -1,0 +1,33 @@
+<div class="container pt-28">
+    <app-heading title="Yolculuklarım" subtitle="Tüm yaklaşan ve geçmişteki seyahatlerini gör" /> <!-- See all your upcoming and post trips -->
+    @if (tripsResource.isLoading()) {
+        <div class="flex justify-center py-20">
+            <div class="loader">
+                
+            </div>
+            
+        </div>
+    }
+
+        @if (!tripsResource.isLoading() && tripsResource.value()?.length === 0 ) {
+            <div class="h-[50vh] flex flex-col gap-2 justify-center items-center">
+                <app-heading title="No Reservations Found" subtitle="You don't have any reservaitons yet" />
+
+
+            </div>
+        }
+
+        <!-- Cancel Guest Reservation -->
+        @if (!tripsResource.isLoading() && (tripsResource.value()?.length ?? 0 ) > 0) {
+        <div class="mt-10 col-span-full grid-responsive">
+            @for (reservation of tripsResource.value(); track reservation.id) {
+                <app-listing-card [data]="reservation.listing" actionLabel="Yolculuğu İptal Et" 
+                (onAction)="onDelete(reservation.id)" />
+            
+            }
+
+        </div>
+        }
+
+
+</div>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSornek</title>
+</head>
+<body>
+
+    <!-- 
+                            ÖNEMLİ NOT
+    Bu HTML sayfasını bir tarayıcıda açarsanız boş bir ekran karşılayacaktır. 
+     Lütfen çalıştırmak istediğiniz sütunlardaki yorum etiketlerini silin ve tarayıcıyı yenileyin. 
+    -->
+
+    <!-- Yorum satırlarını sildiğimizde etiketler çalışır hale gelecektir. -->
+
+<!-- for, while ve do/while örneklerini çalıştırmak için aşağıdaki <div id="sonuc"></div> etiketini ve script
+ kısmındaki yorum etiketinden temizle ve kullan -->
+
+    <!-- <div id="sonuc"></div> --> 
+
+
+<!-- Dördüncü örneği çalıştırmak için kullan -->
+
+    <!-- <p id="paragraf">İlk Paragraf</p> --> 
+
+     
+<!-- Fonksiyon örneğini çalıştırmak için yorum etiketlerini sil. -->
+
+    <!-- <h2>JavaScript Buton Etkileşimi</h2> -->  
+
+    <!-- <button onclick="SelamVer()">Tıkla</button> -->
+
+<!-- Fonksiyon Örnekleri 2 -->
+
+   <!-- <h2>Toplama İşlemi</h2> --> 
+    <!-- <p id="sonucugoster">Sonuç</p> -->
+    <!-- <button onclick="hesapla()">8 + 19 Topla</button> -->
+
+</body>
+
+<script>
+
+
+        // Örnekleri çalıştırmak istediğin zaman lütfen başındaki yorum etiketlerini "//" kaldır. 
+        // Bu etiketler JavaScript kodlarını geçersiz kılarak yorum satırına dönüştürür.
+
+    // 1- ilk örnek--
+
+    // alert("Merhaba JavaScript!!!")
+
+
+    // 2- ikinci örnek--
+
+    // Aşağıda tanımladığımız değişken x ve y bir değişkendir değeri belirlediğimiz sayıyı alır.
+    // Tek bir "var" kullanarak birden fazla değişken oluşturabiliriz.
+    // Bunun için tanımlanan değişkenler arasında üçüncü örnekte görüleceği gibi virgül (,) konulur.
+
+    // var x=1;
+    // var y=2;
+    // var toplam=0;
+    // alert(toplam);
+
+
+    // 3- Üçüncü örnek--
+
+    // var x=1, y=2, z=3, toplam=0; //(üçüncü örnek)
+    // toplam=x+y+z;    
+    // document.write(toplam);
+
+                // Değişkenleri İsimlendirirken Dikkat Edilmesi Gereken Kurallar
+    // Değişken adları mutlaka A-Z ya da a-z aralığında bir harf ile başlar, sayı ile başlayamaz.
+    // Değişkenler bazı durumlarda $ ya da _ ile de başlayabilir.
+    // Değişken adları büyük - küçük harf duyarlıdır. Yani var x = 5 ile var X = 5 farklı değişkenlerdir.
+    // Değişkenler birçok veri türü saklayabilmektedir. 
+    // Bunların başlıcaları; metin, sayısal, mantıksal, dize ve objelerdir.
+
+
+    // 4- Dördüncü örnek--
+
+    // document.getElementById("paragraf").innerHTML = "Paragraf Değişti"; // (Çalışan dördüncü örnek)
+
+    
+    // 5- Beşinci örnek--
+
+    // NOT: document.write sadece test amaçlıdır. 
+    // Yüklemesi tamamlanmış bir HTML belgesinde kullanırsanız tüm elementler sıfırlanır.
+
+    // document.write(Date()); 
+
+    
+    // 6- "for" örneği--
+
+    // var meyveler = ["Elma", "Armut", "Muz", "Çilek", "Üzüm", "Kivi", "Yenidünya"];
+    // var mesaj = "";
+
+   // for( var i = 0; i < meyveler.length; i++ ) 
+   // { 
+    // mesaj += meyveler[i] + "<br />";
+   // }
+
+
+    // 7- while örneği--
+
+   // var mesaj= "";
+   //var i = 0;
+   //while ( i < 10)
+   //{
+    //mesaj += "Benim Sayım " + i + "<br />";
+
+    //i++;
+   //}
+
+
+   // 8- do/while örneği--
+
+   // do/while Döngüsü: while koduna benzer şekilde çalışır. 
+   // Fakat bu kez koşulun kontrol edildiği yer döngünün başında değil sonundadır.
+
+   // var mesaj= "";
+   // var i = 0;
+
+   // do {
+    // mesaj += "Benim Sayım " + i + "<br />";
+    // i++;
+   // }
+   
+   // while (i < 10);
+
+
+   // 9- "break" ile döngüyü sonlandırmak--
+
+   // Döngüyü Sonlandırmak (break): JavaScript'te çalışmakta olan bir döngü break komutuyla
+   // durdurulabilir. Aşağıdaki örnekte 10'dan küçükse çalıştır anlamı içerse de i = 3 olduğunda döngü 
+   // sonlandırılacaktır. Çünkü break kodu kullanıldı.
+
+   // var mesaj= "";
+   // var i = 0;
+
+   // for (i = 0; i < 10; i++)
+   // {
+    // if (i == 3)
+       // {
+         //   break;
+        // }
+
+        // mesaj += "Benim sayım " + i + "<br />";
+   // }
+
+
+   // 10- "continue" ile döngüye devam etmek--
+
+   // Sonraki Tekrara Geçmek (continue): Döngü tekrarlardan oluşur. Bazı tekrarları hızlı geçmek ve 
+   // sonraki tekrardan yani 4, 5, 6 şeklinde devam etmek isteyebilirsiniz. 
+   // Bu durum için kullanacağınız kod "continue".
+
+   // var mesaj = "";
+   // var i = 0;
+   // for (i = 0; i <= 10; i++)
+   // {
+    // if (i == 3)
+       // continue;
+        // mesaj += "Benim Sayım " + i + "<br />";
+   // }
+
+
+   // 11- Fonksiyonlar--
+
+   // Fonksiyonlar, çağırıldıklarında belirli işlemleri yapmak için tasarlanmış kod bloklarıdır. 
+   // Bunlar script içerisinde yer alır ancak kullanılmadıkları sürece çalıştırılmaz.
+   // Tanımlama (Decloration): function anahtar kelimesi ile başlar.
+   // Parametreler: Fonksiyona dışarıdan gönderilen verilerdir (parantez içine yazılır).
+   // Dönüş Değeri (Return): İşlem bittikten sonra fonksiyonun ürettiği sonucu dışarı aktarır.
+
+   // Fonksiyonlar için ilk örnek--
+
+   // function SelamVer() {
+   // alert ("Merhaba, JavaScript fonksiyonu başarıyla çalıştı.");
+   // }
+
+   // Fonksiyonlar için ikinci örnek--
+
+   // İşlem yapan (değer döndüren (return)) fonksiyon
+  // function topla(sayi1, sayi2) {
+   // return sayi1 + sayi2;
+   // }
+
+   // Arayüzü güncelleyen fonksiyon--
+
+ //  function hesapla() {
+ //   let toplam = topla(8, 19);
+
+  //  document.getElementById("sonucugoster").innerText = "İşlem Sonucu: " + toplam;
+  // }
+
+
+
+   // sonuc etiketini çalıştırmak için alt kısımdaki yorum satırını silip kaydet ve çalıştır.
+   //  document.getElementById("sonuc").innerHTML = mesaj;
+
+   // Aşağıdaki JavaScript if ve else kodları yalnızca console.log kısmında çalışacağı için F12 tuşunu kullanmayı unutmayın.
+
+    // var a = 10;
+    // var b = 10;
+
+    // if (a == b) {
+    // console.log("Eşit");
+    // }
+
+    // else {
+    // console.log("Eşit Değil.."); // buraya console.log yerine alert kodunu da ekleyebiliriz.
+   // }
+
+
+
+</script>
+
+</html>

@@ -1,0 +1,446 @@
+Kesinlikle doğru yoldasın. Linux dünyasında "bağımlılık yönetimi" tam olarak böyle bir şeydir; bir program belirli bir versiyon ister, siz de sistemi ona uydurursunuz.
+
+Şu an terminalde beklediğin o ekran, Ubuntu'nun güvenlik ve onay mekanizmasıdır. Süreci tamamlamak için şu adımları takip et:
+1. Onay Ver ve Güncelle
+
+    Terminalde [ENTER] tuşuna bas. Bu, deadsnakes deposunu sistemine güvenli bir şekilde ekleyecektir.
+
+    İşlem bittiğinde şu komutu yazarak paket listeni tazele:
+    Bash
+
+    sudo apt update
+
+2. Python 3.11'i Sisteme Kur
+
+Depoyu eklediğin için artık Ubuntu 24.04 üzerinde normalde olmayan Python 3.11'i indirebilirsin:
+Bash
+
+sudo apt install python3.11 python3.11-venv
+
+3. Temiz Bir Başlangıç Yap
+
+Eski hatalı klasörü silip, yeni tertemiz sanal ortamını oluştur:
+Bash
+
+rm -rf open-webui-env
+python3.11 -m venv open-webui-env
+source open-webui-env/bin/activate
+
+4. Final: Open WebUI Kurulumu
+
+Şimdi pip, Python 3.11 üzerinde olduğunu görecek ve o uzun hata listesi yerine indirme çubuklarını çıkarmaya başlayacak:
+Bash
+
+pip install open-webui
+
+Küçük Bir Mühendislik Notu
+
+deadsnakes PPA'sı, Ubuntu topluluğu tarafından yıllardır kullanılan, dünyadaki en güvenilir Python depolarından biridir. Bu işlemi yaparak bilgisayarının ana Python sürümünü (3.12) bozmadın; sadece yanına "ikinci bir yol" olarak 3.11'i ekledin. python3 yazdığında hala 3.12 çalışır, python3.11 yazdığında ise bu yeni kurduğun çalışır.
+
+Sanal ortam (venv) kullanmamızın sebebi de tam olarak bu; Open WebUI kendi odasında 3.11 ile oynarken, sistemin geri kalanı kendi versiyonuyla çalışmaya devam edecek.
+
+[ENTER]'a bastıktan sonra kurulumun pip install aşamasına geçebildin mi? Bir takılma olursa buradayım.
+
+isthatu@isthatu:~$ sudo add-apt-repository ppa:deadsnakes/ppa
+
+Depo: 'Types: deb
+
+URIs: https://ppa.launchpadcontent.net/deadsnakes/ppa/ubuntu/
+
+Suites: resolute
+
+Components: main
+
+'
+
+Açıklama:
+
+This PPA contains more recent Python versions packaged for Ubuntu.
+
+
+Disclaimer: there's no guarantee of timely updates in case of security problems or other issues. If you want to use them in a security-or-otherwise-critical environment (say, on a production server), you do so at your own risk.
+
+
+Update Note
+
+===========
+
+Please use this repository instead of ppa:fkrull/deadsnakes.
+
+
+Reporting Issues
+
+================
+
+
+Issues can be reported in the master issue tracker at:
+
+https://github.com/deadsnakes/issues/issues
+
+
+Supported Ubuntu and Python Versions
+
+====================================
+
+
+- Ubuntu 22.04 (jammy) Python3.7 - Python3.9, Python3.11 - Python3.13
+
+- Ubuntu 24.04 (noble) Python3.7 - Python3.11, Python3.13
+
+- Note: Python 3.10 (jammy), Python3.12 (noble) are not provided by deadsnakes as upstream ubuntu provides those packages.
+
+
+Why some packages aren't built:
+
+- Note: for jammy and noble, older python versions requre libssl<3 so they are not currently built
+
+- If you need these, reach out to asottile to set up a private ppa
+
+
+The packages may also work on other versions of Ubuntu or Debian, but that is not tested or supported.
+
+
+Packages
+
+========
+
+
+The packages provided here are loosely based on the debian upstream packages with some modifications to make them more usable as non-default pythons and on ubuntu.  As such, the packages follow debian's patterns and often do not include a full python distribution with just `apt install python#.#`.  Here is a list of packages that may be useful along with the default install:
+
+
+- `python#.#-dev`: includes development headers for building C extensions
+
+- `python#.#-venv`: provides the standard library `venv` module
+
+- `python#.#-distutils`: provides the standard library `distutils` module
+
+- `python#.#-lib2to3`: provides the `2to3-#.#` utility as well as the standard library `lib2to3` module
+
+- `python#.#-gdbm`: provides the standard library `dbm.gnu` module
+
+- `python#.#-tk`: provides the standard library `tkinter` module
+
+
+Third-Party Python Modules
+
+==========================
+
+
+Python modules in the official Ubuntu repositories are packaged to work with the Python interpreters from the official repositories. Accordingly, they generally won't work with the Python interpreters from this PPA. As an exception, pure-Python modules for Python 3 will work, but any compiled extension modules won't.
+
+
+To install 3rd-party Python modules, you should use the common Python packaging tools.  For an introduction into the Python packaging ecosystem and its tools, refer to the Python Packaging User Guide:
+
+https://packaging.python.org/installing/
+
+
+Sources
+
+=======
+
+The package sources are available at:
+
+https://github.com/deadsnakes/
+
+
+Nightly Builds
+
+==============
+
+
+For nightly builds, see ppa:deadsnakes/nightly https://launchpad.net/~deadsnakes/+archive/ubuntu/nightly
+
+Daha fazla bilgi: https://launchpad.net/~deadsnakes/+archive/ubuntu/ppa
+
+Depo ekleniyor.
+
+Devam etmek için [ENTER] tuşuna basın veya iptal etmek için Ctrl-c'ye basın.
+
+Aynı:  1 http://archive.ubuntu.com/ubuntu resolute InRelease
+
+Aynı:  2 http://security.ubuntu.com/ubuntu resolute-security InRelease               
+
+Aynı:  3 http://archive.ubuntu.com/ubuntu resolute-updates InRelease                 
+
+Aynı:  4 http://archive.ubuntu.com/ubuntu resolute-backports InRelease               
+
+Yoksay:5 https://ppa.launchpadcontent.net/deadsnakes/ppa/ubuntu resolute InRelease
+
+Hata:  6 https://ppa.launchpadcontent.net/deadsnakes/ppa/ubuntu resolute Release
+
+  404  Not Found [IP: 185.125.190.80 443]
+
+Paket listeleri okunuyor... Bitti
+
+N: '/etc/apt/sources.list.d/' dizinindeki 'ubuntu.sources.curtin.orig' dosyası geçersiz bir dosya uzantısı olduğu için yok sayılıyor
+
+E: 'https://ppa.launchpadcontent.net/deadsnakes/ppa/ubuntu resolute Release' deposunda Release dosyası yok.
+
+N: Böyle bir depodan güvenli bir şekilde güncelleme yapılamaz, bu nedenle depo devre dışı bırakılmıştır.
+
+N: Depo oluşturma ve kullanıcı yapılandırması hakkında ayrıntılı bilgi için apt-secure(8) rehber sayfasında bulunabilir.
+
+
+Nerede hata yaptım?
+
+Hata sende değil, Ubuntu'nun çok yeni bir sürümünü (veya geliştirme aşamasındaki bir sürümünü) kullanıyor olmandan kaynaklanıyor. Terminal çıktında sistem kod adının "resolute" (Ubuntu 25.04 veya 2026 geliştirme sürümü) olduğu görülüyor. deadsnakes gibi popüler depolar bile bazen bu kadar yeni sürümler için paketleri hemen hazır edemeyebiliyor (404 hatasının sebebi bu).
+
+Ancak pes etmek yok! Ubuntu'da her zaman bir B planı vardır. Python versiyonlarıyla uğraşmak yerine, bu sorunu kökten çözecek Docker yöntemine geçelim. Docker, işletim sistemindeki Python sürümünden bağımsız olarak kendi içinde bir "konteyner" oluşturur ve Open WebUI'ı orada çalıştırır.
+En Kesin Çözüm: Docker ile Kurulum
+
+Şu adımları sırayla takip et:
+1. Docker'ı Kur
+
+Terminalde şu komutları çalıştır:
+Bash
+
+sudo apt update
+sudo apt install docker.io -y
+sudo systemctl start docker
+sudo systemctl enable docker
+
+2. Kendi Kullanıcını Docker Grubuna Ekle
+
+(Bu sayede her seferinde sudo yazmak zorunda kalmazsın):
+Bash
+
+sudo usermod -aG docker $USER
+
+Önemli: Bu komuttan sonra ayarların aktif olması için bilgisayarı kapatıp açman veya oturumu kapatıp tekrar açman gerekir.
+3. Open WebUI'ı Tek Komutla Başlat
+
+Bilgisayarı açtıktan sonra şu dev komutu terminale yapıştır. Bu komut; doğru Python sürümünü, gerekli tüm ayarları ve Open WebUI'ı otomatik olarak indirecek ve Ollama ile bağlayacaktır:
+Bash
+
+docker run -d -p 3000:8080 --add-host=host.docker.internal:host-gateway -v open-webui:/app/backend/data --name open-webui ghcr.io/open-webui/open-webui:main
+
+4. Arayüze Giriş Yap
+
+İndirme işlemi bittikten (birkaç dakika sürebilir, yaklaşık 1-2 GB veri indirecek) sonra tarayıcını aç ve şu adrese git:
+
+http://localhost:3000
+Neden Bu Yol Daha İyi?
+
+    Versiyon Hatası Yok: İçinde hangi Python olduğu önemli değil, Docker bunu senin için çözmüş durumda.
+
+    Sistem Temiz Kalır: Yarın bir gün "Ben bunu silmek istiyorum" dersen, sadece Docker konteynerini silersin, bilgisayarında hiçbir artık dosya kalmaz.
+
+    Ollama Entegrasyonu: Yukarıdaki komut (--add-host=host.docker.internal:host-gateway) sayesinde, konteyner içindeki arayüz senin bilgisayarındaki Ollama'yı otomatik olarak görecek.
+
+Eğer Docker ile de uğraşmak istemezsen (Son Çare):
+
+Tarayıcına "Page Assist" eklentisini (Chrome Web Store veya Firefox Add-ons) kur. Bu eklenti hiçbir teknik kurulum gerektirmeden doğrudan Ollama ile konuşmanı sağlar.
+
+Docker komutunu çalıştırdığında terminalde uzun bir sayı dizisi (ID) görüyorsan işlem başarılı demektir! Tarayıcıdan kontrol edebilir misin?
+
+
+
+
+
+
+Sonraki Soruya Gelen Cevap;
+
+
+Harika gidiyorsun! Şu ana kadar hiçbir hata yapmadın. Loglardan gördüğüm kadarıyla Docker başarıyla kurulmuş, servisleri başlatılmış ve kullanıcı yetkilendirmesi yapılmış.
+
+"Resolute" kod adlı Ubuntu sürümün (25.04/26.04 dev) oldukça yeni olmasına rağmen Docker sorunsuz bir şekilde ayağa kalkmış görünüyor.
+Yeniden Başlattıktan Sonraki Yol Haritan
+
+Bilgisayarı yeniden başlattığında, kullanıcı grubun (docker grubu) aktifleşmiş olacak. Terminali açtığında şu adımları izle:
+1. Docker'ın Çalışıp Çalışmadığını Kontrol Et
+
+Terminali açınca şu komutu yaz:
+Bash
+
+docker ps
+
+Eğer boş bir tablo görüyorsan (hata vermiyorsa), her şey yolunda demektir.
+2. Open WebUI Konteynerini Çalıştır
+
+Bu komut, ihtiyacın olan her şeyi (Python 3.11, veri tabanı, arayüz dosyaları) içeren hazır bir paketi indirip çalıştıracak:
+Bash
+
+docker run -d -p 3000:8080 --add-host=host.docker.internal:host-gateway -v open-webui:/app/backend/data --name open-webui ghcr.io/open-webui/open-webui:main
+
+Bu komut ne yapıyor?
+
+    -d: Arka planda çalıştır (terminali kapatsan da arayüz açık kalır).
+
+    -p 3000:8080: Bilgisayarındaki 3000 portunu arayüze bağla.
+
+    --add-host: Konteynerin senin bilgisayarındaki Ollama'ya ulaşmasını sağlar.
+
+    -v: Yazışmalarının ve yüklediğin PDF'lerin silinmemesi için bir depolama alanı oluşturur.
+
+3. Arayüze Giriş
+
+İndirme işlemi (pulling) bittikten sonra tarayıcına (Firefox veya Chrome) git ve adres çubuğuna şunu yaz:
+http://localhost:3000
+Küçük Bir İpucu (Performans İçin)
+
+Bilgisayarın 12 GB RAM'e sahip olduğu için Docker ve Ollama aynı anda çalışırken sistem biraz ısınabilir.
+
+    Open WebUI'a ilk girişte kayıt olman gerekecek (dediğim gibi, tamamen yereldir).
+
+    Giriş yapınca en üstteki model seçme menüsünde daha önce terminalden indirdiğin llama3.2 ve qwen2.5-coder modellerini göreceksin.
+
+Eğer http://localhost:3000 açılmazsa:
+Konteynerin durumuna bakmak için terminale docker logs -f open-webui yazabilirsin. Hata varsa orada "Error" şeklinde görünecektir.
+
+Sence bu arayüz üzerinden ilk olarak hangi mühendislik dokümanını veya kodlama sorusunu test edeceksin? Yeniden başlatıp denediğinde sonuçları merakla bekliyorum!
+
+Yeniden açmak istersek
+
+ Eğer olur da yerel yapay zeka asistanının açık olan web sayfasını kapatırsam tekrar nasıl açacağım?
+
+Bu çok kritik bir soru! Sayfayı kapattığında sanki her şey yok olmuş gibi hissedebilirsin ama korkma; arka planda çalışan bir motorun ve bir web sunucun var.
+
+Geri dönmek aslında çok basit:
+1. En Kolay Yol: Sadece Adresi Yaz
+
+Eğer bilgisayarını kapatmadıysan veya Docker'ı durdurmadıysan, tarayıcını açıp adres çubuğuna şunu yazman yeterli:
+
+http://localhost:3000
+
+Sayfa anında karşınıza gelecektir.
+
+2. Bilgisayarı Kapatıp Açarsan Ne Olur?
+
+Bilgisayarı yeniden başlattığında Docker konteynerleri (yani arayüzün) genellikle otomatik olarak başlamaz. Eğer sayfaya girdiğinde "Bağlantı Reddildi" hatası alırsan şu iki adımı izle:
+
+    Arayüzü (Docker) Başlat: Terminali aç ve şu komutu yaz:
+    Bash
+
+    docker start open-webui
+
+    Ollama Zaten Hazırdır: Ollama genellikle sistem açılışında otomatik başlar. Başlamazsa terminale ollama serve yazabilirsin ama buna genelde gerek kalmaz.
+    
+    3. Küçük Bir Tavsiye: Yer İşareti (Bookmark)
+
+Tarayıcında http://localhost:3000 açıkken yıldız simgesine basıp onu yer işaretlerine ekle. Böylece her seferinde adres yazmakla uğraşmazsın.
+
+Bir ipucu daha: Sol taraftaki sohbet geçmişin Docker konteyneri silinmediği sürece orada kayıtlı kalır. Yani antik kentler hakkındaki bu güzel sohbetimizi yarın da görebileceksin. :)
+
+
+ Son olarak eğer yeni bir promt yazmak istersem, nereden yazıp sürekli ona göre işlem yapmasını isteyebilirim ve fine tuning ya da RAG yapmak istersem nereden yapabilirim?
+
+Mühendislik merakın seni çok hızlı bir şekilde "kullanıcı" seviyesinden "geliştirici" seviyesine taşıdı! Sorduğun bu iki kavram (System Prompt ve RAG), yerel yapay zekayı gerçekten kişisel bir asiste dönüştüren anahtar teknolojilerdir.
+
+İşte bunları Open WebUI üzerinde nasıl yapacağın:
+1. Kalıcı "System Prompt" (Kişilik Belirleme)
+
+Modellerin sürekli aynı tarzda (örneğin: "Sadece Türkçe konuş", "Kısa cevap ver" veya "Bir Python uzmanı gibi davran") cevap vermesini istiyorsan bunu her seferinde yazmana gerek yok.
+
+Nereden Yapılır?
+
+    Sol altta isminin üzerine tıkla -> Settings -> General.
+
+    Orada "System Prompt" kutusunu göreceksin.
+
+    Buraya şunu yazabilirsin:
+
+        "Sen profesyonel bir yazılım mühendisi asistanısın. Tüm cevaplarını çok düzgün bir Türkçeyle ver, asla başka dil karıştırma. Teknik konularda açıklayıcı ol."
+
+    Save (Kaydet) dedikten sonra, açtığın tüm yeni sohbetlerde model bu kimlikle başlar.
+
+2. RAG (Kendi Verilerinle Konuşturma)
+
+RAG (Retrieval-Augmented Generation), modelin bilmediği bir dökümanı (PDF, Word, TXT) ona okutup, o döküman hakkında soru sormaktır. Fine-tuning'den çok daha pratik ve hatasızdır.
+
+Nasıl Yapılır?
+
+    Döküman Yükleme: Sol taraftaki menüde "Workspace" (veya bazen döküman simgesi) kısmına git ve PDF/TXT dosyanı oraya yükle.
+
+    Sohbette Kullanma: Yeni bir sohbet aç. Mesaj yazdığın yere # (diyez) işareti koy. Yüklediğin dökümanların listesi çıkacaktır.
+
+    Dosyayı seç ve sorunu sor: "#sözleşme.pdf bu dosyada iade şartları nelerdir?"
+
+    Sonuç: Yapay zeka sadece o dosyadaki bilgileri kullanarak cevap verir.
+
+3. Fine-Tuning (Modeli Yeniden Eğitme)
+
+İşte burada küçük bir duraksamamız gerekiyor.
+
+    Fine-Tuning, modelin ağırlıklarını kalıcı olarak değiştirmek demektir ve çok yüksek GPU (Ekran Kartı) gücü ile VRAM (en az 24GB+) gerektirir.
+
+    12 GB RAM ile yerel olarak fine-tuning yapmak şu an için pek mümkün değil.
+
+    Ama müjde: Genellikle bireysel kullanıcıların ihtiyacı olan şey fine-tuning değil, yukarıda anlattığım RAG yöntemidir. RAG, modelin bilgilerini güncel tutmanın en hızlı ve ucuz yoludur.
+
+Özetle Yol Haritan:
+
+    System Prompt ile modelin karakterini sabitle.
+
+    Kendi verilerin (notların, kitapların, kodların) varsa bunları Workspace üzerinden yükleyip RAG ile sorgula.
+
+Sence senin kullanım amacın için (araştırma, kodlama vb.) döküman yükleyip soru sormak (RAG) mı daha öncelikli olur, yoksa sadece genel karakterini mi belirlemek istersin?
+
+NOT: Her şey bittiğine göre artık arkana yaslanıp bu teknolojik canavarın tadını çıkarabilirsin. Takıldığın her an ben buradayım!
+
+
+
+
+		Yapay Zekayı Durdur
+
+
+ Linux Ubuntu 24.06 dağıtımına webui ile llm kurdum şimdi onu kullanmayı bıraktım ve bilgisayarımın normale dönmesini, yapay zeka modelini kapatmayı istiyorum ne yapmalıyım?
+
+Bilgisayarını "eski haline" döndürmek ve sistem kaynaklarını (özellikle RAM ve GPU) serbest bırakmak için izlemen gereken adımlar, kurulumu nasıl yaptığına bağlıdır. Ancak çoğu WebUI (Ollama, LM Studio veya Text-Generation-WebUI gibi) benzer mantıkla çalışır.
+
+İşte adım adım yapman gerekenler:
+1. Çalışan Süreçleri Durdurun
+
+Yapay zeka modelleri genellikle arka planda bir "server" (sunucu) olarak çalışır. Sadece tarayıcı sekmesini kapatmak modeli kapatmaz.
+
+    Terminali açın ve şu komutla çalışan süreci bulun:
+    top veya htop (Eğer yüklü değilse sudo apt install htop)
+
+    Listede python, ollama, llama veya webui gibi yüksek RAM/CPU kullanan öğeleri arayın.
+
+    Ollama kullanıyorsanız:
+    Bash
+
+    ollama serve stop  # Veya servisi durdurun:
+    sudo systemctl stop ollama
+
+    Docker üzerinden kurduysanız:
+    Bash
+
+    docker ps  # Çalışan konteynerları gör
+    docker stop <konteyner_id>
+
+2. GPU ve Belleği Serbest Bırakma
+
+Modeli kapattığınızda VRAM (Ekran kartı belleği) otomatik olarak boşalmalıdır. Bunu kontrol etmek için:
+Bash
+
+nvidia-smi
+
+Eğer "Processes" kısmında hala çalışan bir model görüyorsanız, o işlemin PID numarasını alıp şu komutla zorla kapatabilirsiniz:
+kill -9 <PID_NUMARASI>
+3. Otomatik Başlatmayı Devre Dışı Bırakma
+
+Bilgisayarı her açtığınızda modelin kendi kendine çalışmasını istemiyorsanız:
+
+    Sistem Servisleri:
+    Bash
+
+    sudo systemctl disable ollama  # Örnek olarak Ollama için
+
+    Başlangıç Uygulamaları: Ubuntu menüsünden "Başlangıç Uygulamaları" (Startup Applications) kısmına girin ve WebUI ile ilgili bir girdi varsa tikini kaldırın.
+
+4. Alan Boşaltma (Opsiyonel)
+
+Eğer sadece kapatmak değil, tamamen silmek istiyorsanız modellerin kapladığı GB'larca alanı temizlemelisiniz:
+Kurulum Türü	Genelde Dosyaların Olduğu Klasör
+Ollama	~/.ollama/models
+LM Studio	~/.cache/lm-studio
+Text-Gen-WebUI	Kurduğun klasörün içindeki models klasörü
+
+    Not: Ubuntu 24.04 (veya ara sürüm kullanıyorsan 24.06) üzerinde Python sanal ortamı (venv) kullandıysan, sadece o klasörü silmen yeterli olacaktır.
+
+Özet Tavsiye
+
+Eğer sistemi sadece o anlık rahatlatmak istiyorsan terminali kapatmak yetmez, sunucu işlemini (backend) durdurman gerekir. Bilgisayarı yeniden başlatmak en temiz ve kesin çözümdür; eğer "başlangıçta çalıştır" komutu vermediysen her şey normale dönecektir.
+
+

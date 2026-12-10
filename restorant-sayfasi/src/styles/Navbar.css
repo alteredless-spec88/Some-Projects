@@ -1,0 +1,124 @@
+.navbar {
+    width: 100%;
+    height: 100%;
+    background-color: #121619;
+    display: flex;
+    flex-direction: row;
+}
+
+.navbar .leftSide {
+    flex: 50%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding-left: 150px;
+}
+
+/* En çok merak edip aradığım hiddenLinks kısmı ( açılır kapanır togglebar menü, yanlış yere yazdığım kısım ). */
+/*
+#close .hiddenLinks {
+    display: none;
+}
+
+.open .hiddenLinks {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+*/
+
+/* Logo boyutlandırma */
+.navbar .leftSide img {
+    width: 70px;
+    height: 70px;
+    cursor: pointer;
+    margin: 15px;
+    border-radius: 50px 50px 50px 50px;
+
+}
+/* Navbar ve toggle bar boyutlandırma */
+.navbar .rightSide {
+    flex: 30%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 25px 0px;
+}
+
+/* Responsive durumdayken navbar genişliğinin düzeni */
+.navbar a {
+    color: white;
+    text-decoration: inherit;
+    margin: 20px;
+    margin-top: 20px;
+}
+/* Adı üstünde buton ayarları */
+.navbar .rightSide button {
+    background-color: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+}
+/* Toggle Bar boyutlandırma */
+.navbar .rightSide svg {
+    font-size: 40px;
+    margin-top: 15px;
+}
+ /* Aradığım kısmın hazır olanı varmış.. */
+.navbar #open {
+    padding: 0px;
+}
+
+.navbar #open img {
+    display: flex;
+    width: 40px;
+    height: 40px;
+    margin: 10px;
+}
+
+.navbar #close img {
+    display: inherit;
+}
+/* Açık olan .hiddenLinks menüsünü boyutlandırma */
+.navbar #open .hiddenLinks {
+    display: flex;
+    margin: 0px;   
+    
+}
+
+.navbar #close .hiddenLinks {
+    display: none;
+}
+
+/* Toggle bar kısmındaki menü yazılarının düzeni. */
+.navbar #open a {
+    width: 30px;
+    margin: 30px;
+}
+
+/* Aşağıdaki media kısımları ekran genişliğinde sitenin nasıl davranacağını belirliyor. */
+@media only screen and (max-width: 701px) {
+
+.navbar .rightSide a {
+    display: none;
+}
+
+.navbar .rightSide {
+    justify-content: flex-end;
+    padding-right: 50px;
+    }
+
+.navbar .rightSide button {
+    display: inherit;
+    }
+}
+
+@media only screen and (min-width: 700px) {
+    .navbar .rightSide button {display: none;}
+
+ .hiddenLinks {
+    display: none;
+    
+    }
+}

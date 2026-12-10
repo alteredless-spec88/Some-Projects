@@ -1,0 +1,17 @@
+React + Tailwind projelerini çalıştırmak için komut satırına yazılması gerekenler;
+
+$ npm run dev
+
+ReactJS projelerini çalıştırmak için komut satırına yazılması gerekenler;
+
+$ npm start
+
+VueJS projelerini çalıştırmak için komut satırına yazılması gerekenler;
+
+Yeni proje oluşturmak için;
+
+$ vue create klasoradi
+
+Çalıştırmak için;
+
+$ npm serve

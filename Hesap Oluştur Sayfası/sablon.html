@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Hesap Oluştur Sayfası</title>
+</head>
+<body>
+    <div class="form-container">
+
+        <h2>Hesap Oluştur</h2>
+        <p>Bize Katıl ve Alışverişin Tadını Çıkar!</p>
+
+        <form> 
+        
+        <div class="kutular">
+            <input type="text" placeholder="Adınız Soyadınız" required>
+        </div>
+
+        <div class="kutular">
+            <input type="email" placeholder="E-Posta" required>
+        </div>
+
+        <div class="kutular">
+            <input type="password" id="parola" placeholder="Parolanızı Girin" required>
+            <i class="fa-solid fa-eye" id="ikon"></i>
+        </div>
+
+        <div class="kutular">
+            <input type="password" placeholder="Parolanızı Onaylayın" required>
+        </div>
+
+        <button type="submit" class="KayıtOl">Kayıt Ol</button>
+
+        <div class="Giriş-Yap"> Hesabın var mı?
+
+            <a href="#">Giriş Yap</a>
+
+        </div>
+
+
+        </form>
+
+    </div>
+
+    
+     <script>
+
+            const parola = document.getElementById("parola");
+            const ikon = document.getElementById("ikon");
+
+            ikon.addEventListener("click", () => {
+                if (parola.type === "password") {
+                    parola.type = "text"; 
+                ikon.classList.remove("fa-eye"); 
+                ikon.classList.add("fa-eye-slash");}
+
+                else {
+                    parola.type = "password";
+                    ikon.classList.remove("fa-eye-slash");
+                    ikon.classList.add("fa-eye");
+                }
+            });
+
+     </script>
+
+
+</body>
+</html>

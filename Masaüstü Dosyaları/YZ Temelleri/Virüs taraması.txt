@@ -1,0 +1,3 @@
+Virüs taraması için gerekli olan komut;
+
+$ sudo clamscan -r --bell -i /home

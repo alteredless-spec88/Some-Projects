@@ -1,0 +1,29 @@
+💻 React + Tailwind projelerini çalıştırmak için komut satırına yazılması gerekenler;
+
+$ npm run dev
+
+ReactJS projelerini çalıştırmak için komut satırına yazılması gerekenler;
+
+$ npm start
+
+💻 VueJS projelerini çalıştırmak için komut satırına yazılması gerekenler;
+
+Vuetify kurmak gerekirse;
+
+$ vue add vuetify
+
+Yeni proje oluşturmak için;
+
+$ vue create klasoradi
+
+Çalıştırmak için;
+
+$ npm run serve
+
+Projeyi yayına almak için;
+
+$ npm run build
+
+Extensions eklemek için;
+
+Vue 3 Snippets yaz ve hollowtree isimli üreticinin eklentisini indir.

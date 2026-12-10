@@ -1,0 +1,151 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+
+}
+
+body{
+    height: 200vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg,#4f46e5,#9333ea,#ec4899);
+    padding: 20px;
+    overflow: hidden;
+    zoom: 0.5;
+}
+
+/* Konteyner Kısmı */
+
+.form-container{
+    position: relative;
+    width: 100%;
+    height: 900px;
+    max-width: 1000px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba (255,255,255,0.2);
+    border-radius: 25px;
+    padding: 50px 60px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+    color: #fff;
+    z-index: 1;
+    animation: fadeIn 3s ease;
+}
+
+/* Hesap Oluştur Başlık Düzeni */
+
+.form-container h2{
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 60px;
+    font-weight: 700;
+}
+
+/* Marka Sloganının Düzeni  */
+
+.form-container p{
+    text-align: center;
+    margin-bottom: 30px;
+    color: #f3f4f6;
+    font-size: 40px;
+    
+}
+
+/* Kutuların Düzeni */
+
+.kutular {
+    position: relative;
+    margin-bottom: 20px;
+    
+}
+
+.kutular input{
+    width: 100%;
+    padding: 30px;
+    border: none;
+    outline: none;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.35);
+    color: #fff;
+    font-size: 30px;
+    transition: 0.2s;
+}
+
+/* Parolayı Göster/Gizle */
+
+.kutular i{
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+/* Kutu İçindeki Yazılar */
+
+.kutular input::placeholder{
+    color: #e5e7eb;
+
+}
+
+.kutular input:focus{
+    background: rgba(255,255,255,0.22);
+    box-shadow: 0 0 15px rgba(255,255,255,0.3);
+    transform: scale(1.02);
+}
+
+.KayıtOl{
+    width: 100%;
+    padding: 25px;
+    border: none;
+    outline: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg,#ff6ec4,#7873f5);
+    color: #fff;
+    font-size: 35px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.4s;
+    letter-spacing: 1px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+
+}
+
+.KayıtOl:hover{
+    /* transform: translateY(0px); */ /* eksen düzeni */
+    box-shadow: 0 15px 30px rgba(255,110,196,0.4);
+}
+
+.Giriş-Yap{
+    text-align: center;
+    margin-top: 32px;
+    font-size: 35px;
+    color: #f9fafb;
+    font-weight: 700;
+
+}
+
+.Giriş-Yap a{
+    color: #0d00ff;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.Giriş-Yap a:hover{
+    text-decoration: underline;
+    color: #fff;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity: 0;
+        transform: translateY(30px);
+        to{
+            opacity: 4;
+            transform: translateY(0);
+        }
+    }
+}

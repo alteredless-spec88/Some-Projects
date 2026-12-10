@@ -1,0 +1,37 @@
+<app-modal [isOpen]="loginModal.isOpen()" error="" title="Giriş Yap" label="Giriş" [error]="error()" (onClose)="loginModal.onClose()" (onSubmit)="onSubmit()">
+    <div body class="flex flex-col gap-1" [formGroup]="form">
+        <app-heading title="Hoşgeldiniz" subtitle="Hesabınıza Giriş Yapın" [center]="true" />
+        
+        <div class="w-full pt-4">
+            <label class="text-md origin-left text-zinc-400" for="email">E-Posta</label>
+            <input id="email" formControlName="email" placeholder="e-posta@website.com" required
+            class="w-full p-4 font-light bg-white border-2 rounded-md disabled:opacity-70 disabled:cursor-not-allowed" 
+            type="text">
+        </div>
+
+        <div class="w-full pt-4">
+            <label class="text-md origin-left text-zinc-400" for="password">Şifre</label>
+            <input id="password" formControlName="password" required
+            class="w-full p-4 font-light bg-white border-2 rounded-md disabled:opacity-70 disabled:cursor-not-allowed" 
+            type="password">
+        </div>
+
+    </div>
+
+    <div footer class="flex flex-col gap-2 mt-3 p-2">
+        <hr class="border-gray-200" />
+        <div class="text-nuetral-500 text-center mt-4 font-light">
+            <div class="flex items-center gap-1 justify-center">
+                <div>
+                    Airbnb Hesabınız Yok Mu? <!-- First time using Airbnb? -->
+                </div>
+                <div (click)="onToggle()" class="hover:underline cursor-pointer text-neutral-800">
+                    Hesap Oluştur
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</app-modal>

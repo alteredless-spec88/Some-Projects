@@ -1,0 +1,204 @@
+/* CSS Dosyası */
+
+/* 17.3 Boşlukları Sıfırla */
+*{
+    margin: 0px;
+    padding: 0px;
+}
+
+body{
+    background-color: #131314;
+    background-image: url(/Resimler/);
+}
+
+/* 17.6 Sayfa Kapsayıcısını Oluşturma */
+
+#sayfa{
+    width: 900px;
+    height: 600px;
+    border-style: solid;
+    border-width: 4px;
+    margin: auto;
+
+}
+
+/* Nav (Banner) Kısmı */
+
+#banner{
+    width: 900px;
+    border-style: none;
+    border-width: 2px;
+    height: 100px;
+    margin: auto;
+    background-color: white;    
+}
+
+/* Logo */
+
+#logo{
+    width: 100px;
+    height: 80px;
+    border-style: none;
+    border-width: 2px;
+    background-color: white;
+    float: left;
+    position: relative;
+    top: 10px;
+    left: 10px;
+}
+
+/* Logo ve Sosyal Medya İkonları */
+
+#sosyal{
+    width: 200px;
+    height: 50px;
+    border-style: none;
+    border-width: 2px;
+    background-color: white;
+    float: right;
+    position: relative;
+    top: 30px;
+    right: 10px;
+}
+
+
+.baykus{
+    width: 90px;
+    border-radius: 180px;
+}
+
+#sosyal img {
+    width: 40px;
+    margin: 0 3px;
+
+
+}
+
+/* Ana Menü Düzeni */
+
+#anamenu{
+    width: 900px;
+    height: 50px;
+    background-color: #990000;
+    display: flex;
+    justify-content: center;      /* Yatayda tam merkezler */
+    align-items: top;          /* Dikeyde tam merkezler */
+}
+
+#anamenu ul{
+    list-style-type: none;
+}
+
+#anamenu ul li{
+    border-style: solid;
+    border-width: 2px;
+    width: 90px;
+    border-radius:  7px;
+    float: left;
+    padding: 5px;
+    margin-left: 3px;
+    position: relative;
+    top: 7px;
+    text-align: center;
+
+}
+
+#anamenu ul a{
+    font-family: sans-serif;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+#anamenu ul a:link{
+    color: #131314;
+}
+
+#anamenu ul a:visited{
+    color: antiquewhite;
+}
+
+#anamenu ul a:hover{
+    color: violet;
+    text-decoration: underline;
+}
+
+#anamenu ul a:active{
+    color: darkred;
+}
+
+/* İçerik ve Yanmenü Kodları */
+
+#icerik{
+    width: 600px;
+    border-style: none;
+    border-width: 2px;
+    height: 400px;
+    background-color: white;
+    float: left;
+}
+
+#yanmenu{
+     width: 300px;
+    border-style: none;
+    border-width: 2px;
+    height: 400px;
+    background-color: #CCFFCC;
+    float: left;
+}
+
+.bayrak{
+    float: left;
+    width: 200px;
+    margin: 5px;
+}
+
+.metin{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 20px;
+    color: #131314;
+    font-weight: bold;
+}
+
+.baslik{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-size: 40px;
+    color: #990000;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* Alt Menü */
+
+#altmenu{
+    width: 900px;
+    border-style: none;
+    border-width: 2px;
+    height: 48px;
+    background-color: #990000;
+    display: flex;                /* Esnek Kutu Yapısı için */
+    justify-content: center;      /* Yatayda tam merkezler */
+    align-items: center;          /* Dikeyde tam merkezler */
+    text-align: center;
+    color:#131314;
+    margin: 0 auto;
+    gap: 10px;          /* Linklerin arasına boşluk bırakır */    
+}
+
+#altmenu a{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 15px;
+    color: #131314;
+    text-decoration: none;
+    font-weight: bold;
+    
+}
+
+#altmenu a:hover{
+    color: violet;
+    text-decoration: underline;
+}
+
+.kucukmetin {
+    font-size: 15px;
+}

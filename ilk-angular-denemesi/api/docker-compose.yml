@@ -1,0 +1,24 @@
+# Docker Compose for Local Development
+# PostgreSQL Database
+services:
+  postgres:
+    image: postgres:17
+
+    container_name: airbnb-postgres
+
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123456
+      POSTGRES_DB: airbnb_clone
+
+    ports:
+      - "5432:5432"
+
+# Persist database files
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:

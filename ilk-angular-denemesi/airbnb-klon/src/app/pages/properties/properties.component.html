@@ -1,0 +1,36 @@
+<div class="container pt-28">
+    <app-heading title="Properties" subtitle="Tüm mülklerinizi görün ve yönetin" > </app-heading> <!-- See and manage all your properties -->
+    @if (listingsResource.isLoading()) {
+        <div class="flex justify-center py-20">
+            <div class="loader">
+                
+            </div>
+            
+        </div>
+    }
+
+        @if (!listingsResource.isLoading() && listingsResource.value()?.length === 0 ) {
+            <div class="h-[50vh] flex flex-col gap-2 justify-center items-center">
+                <app-heading title="No Listing Found" subtitle="Mülklerinizi listelemeye başlayın"> </app-heading>
+
+
+            </div>
+        }
+
+        <!-- Remove Property -->
+
+        @if (!listingsResource.isLoading() && (listingsResource.value()?.length ?? 0 ) > 0) {
+        <div class="mt-10 col-span-full grid-responsive">
+            @for (listing of listingsResource.value(); track listing.id) {
+                <app-listing-card [data]="listing" actionLabel="Sil" 
+                (onAction)="onDelete(listing.id)">
+
+                </app-listing-card>
+            
+            }
+
+        </div>
+        }
+
+
+</div>
